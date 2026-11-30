@@ -1,0 +1,19 @@
+{
+  "name": "pension-sahayak",
+  "version": "1.0.0",
+  "description": "Hindi workflow app for UP old-age pension field verification, with LLM assistance and a rules engine",
+  "main": "server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "pg": "^8.13.0"
+  },
+  "devDependencies": {
+    "pg-mem": "^3.0.14"
+  }
+}
