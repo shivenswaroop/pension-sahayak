@@ -1,0 +1,23 @@
+# Render blueprint (free plan). Secrets (GROQ_API_KEY, SESSION_SECRET) are set in the dashboard, never in git.
+services:
+  - type: web
+    name: pension-sahayak
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase: { name: pension-sahayak-db, property: connectionString }
+      - key: GROQ_API_KEY
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ALLOW_DEMO_RESET
+        value: "1"
+databases:
+  - name: pension-sahayak-db
+    plan: free
